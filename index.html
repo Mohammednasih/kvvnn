@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kevin &amp; Shafna</title>
+<meta name="claude:search" content="A mobile wedding invitation that opens like a ribboned gift box and an embossed envelope, then scrolls through illustrated cards: the couple's names with a Bible verse, a family invitation, a small gold scratch card that reveals the date with a confetti pop and a countdown row, venue illustrations that open Google Maps, and a blessings wall where guests leave, like and delete their own wishes. Soft background music starts when the box is opened, with a mute button. Maroon, cream and gold, like a digital wedding card or e-invite.">
+<meta name="description" content="Kevin &amp; Shafna are getting married! Holy Mass on Friday, 15 January 2027 at 11:00 AM, Our Lady of Good Voyage Church, Vizhinjam, followed by the reception at Hotel Port Palace, Mukkola. Tap to open the digital invitation.">
+<meta name="theme-color" content="#5c0d14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kevin &amp; Shafna · Wedding Invitation">
+<meta property="og:title" content="Kevin &amp; Shafna are getting married · 15 January 2027">
+<meta property="og:description" content="You're invited! A digital wedding invitation from the family of Kevin. Tap to open, see the venues and send your blessings.">
+<meta property="og:url" content="https://kevin-shafna.vercel.app/">
+<meta property="og:image" content="https://kevin-shafna.vercel.app/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wedding invitation of Kevin and Shafna, 15 January 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kevin &amp; Shafna are getting married · 15 January 2027">
+<meta name="twitter:description" content="Tap to open the digital wedding invitation.">
+<meta name="twitter:image" content="https://kevin-shafna.vercel.app/preview.jpg">
+<style>
+/* VOICE: tender, formal, Catholic wedding from the groom's family
+   IDEA: a boxed wedding card you open, then leaf through page by page
+   PICTURE: the client's gift box, butterfly paper, painted cards and venue illustrations
+   COLOUR and TYPE: maroon #5c0d14, cream #f6ead8, gold #b8894a; Great Vibes names, Cormorant text, Cinzel labels
+   LAYOUT: one phone-width column of cards alternating cream and maroon, centred on a deep maroon field */
+@font-face{font-family:"Great Vibes";src:url(assets/fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(pinyon-script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cinzel;src:url(assets/fonts/cinzel-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--maroon:#5c0d14;--cream:#f6ead8;--gold:#b8894a;--gold2:#e6c88f;--ink:#4a1a14}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(circle at 50% 30%,#4a0b12,#1e0306 70%) fixed;color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.col{position:relative;max-width:480px;margin:0 auto;box-shadow:0 0 60px #0008;overflow:hidden}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
+.nm{font-family:"Pinyon Script","Great Vibes",cursive;font-weight:400;line-height:1.15;letter-spacing:.01em}
+.cap{font-family:Cinzel,serif;letter-spacing:.06em;font-size:13px}
+.rule{width:120px;height:1px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.in{opacity:1;transform:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{position:fixed;inset:0;z-index:20;display:flex;justify-content:center;background:#1e0306;transition:opacity 1.4s ease}
+.intro.gone{opacity:0;pointer-events:none}
+.stage{position:absolute;inset:0;margin:0 auto;max-width:480px;overflow:hidden;transition:opacity 1.3s ease}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage.off{opacity:0;pointer-events:none}
+.tap{position:absolute;left:50%;top:62%;transform:translateX(-50%);border:1px solid var(--gold2);background:#3b070ccc;color:var(--gold2);padding:12px 26px;border-radius:40px;font:500 14px Cinzel,serif;letter-spacing:.08em;cursor:pointer;min-height:44px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #e6c88f22}}
+.invited{position:absolute;left:0;right:0;top:71%;padding:0 12%;text-align:center;color:var(--maroon)}
+.invited>*{opacity:0;transform:translateY(12px);transition:opacity 1.4s ease,transform 1.4s ease}
+.invited.in>*{opacity:1;transform:none}
+.invited.in>:nth-child(2){transition-delay:.7s}
+.invited .nm{font-size:46px;margin:4px 0 0;color:var(--maroon)}
+.invited p{margin:0;font-size:19px;font-style:italic;color:#6b3a2c}
+.snd{position:fixed;z-index:25;right:max(14px,calc(50% - 226px));top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:1px solid #e6c88f99;background:#3b070cd9;color:var(--gold2);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px #0006;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.snd.show{display:flex}
+.snd svg{width:20px;height:20px}
+.snd .eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+.snd .eq i{width:3px;background:currentColor;border-radius:2px;animation:eq 1s ease-in-out infinite}
+.snd .eq i:nth-child(2){animation-delay:-.3s}.snd .eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.skip{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:none;border:0;color:#8a6a55;font:15px "Cormorant Garamond",serif;padding:12px;cursor:pointer}
+</style>
+<audio id="bgm" src="music1.mp3" loop preload="auto"></audio>
+<button class="snd" id="snd" type="button" aria-label="Mute music" aria-pressed="false"></button>
+<div class="intro" id="intro">
+  <div class="stage" id="s1">
+    <video id="v1" src="assets/open.mp4" poster="assets/open-poster.jpg" muted playsinline preload="auto"></video>
+    <button class="tap" id="tap">Tap to open</button>
+  </div>
+  <div class="stage off" id="s2">
+    <video id="v2" src="invite.mp4" poster="invite-poster.jpg" muted playsinline preload="auto"></video>
+    <div class="invited" id="invited" aria-hidden="true"></div>
+    <button class="skip" id="skip">Continue ›</button>
+  </div>
+</div>
+
+<main class="col" id="main">
+
+<style>
+.card{position:relative;min-height:100svh;background:#f6ead8 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;text-align:center}
+.card.long{background-size:100% auto;background-repeat:repeat-y;background-position:center top}
+.card.dark{background-color:#3b070c;color:var(--cream)}
+.bgc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.names{position:relative;padding:15svh 15% 0}
+.down{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold2);text-decoration:none;font:500 11px Cinzel,serif;letter-spacing:.16em;min-height:44px;padding:4px 10px}
+.down svg{width:22px;height:22px;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(6px);opacity:.6}}
+.names .eyebrow{font:500 15px Cinzel,serif;letter-spacing:.14em;color:var(--maroon);margin:0}
+.names .script{font-size:clamp(52px,8.4svh,76px);color:var(--maroon);text-shadow:0 1px 0 #fff8}
+.names .amp{font-size:clamp(32px,5svh,42px);color:var(--gold)}
+.verse{margin:16px auto 0;max-width:290px;font-style:italic;font-size:17px;line-height:1.4;color:#6b3a2c}
+.verse cite{display:block;margin-top:6px;font:500 12px Cinzel,serif;letter-spacing:.08em;font-style:normal;color:var(--gold)}
+</style>
+<section class="card" id="cover" style="background-image:url(assets/bg1.jpg)">
+  <canvas class="bgc" id="sea" aria-hidden="true"></canvas>
+  <div class="names">
+    <p class="eyebrow reveal">We're getting married</p>
+    <div class="rule reveal"></div>
+    <div class="script nm reveal">Kevin</div>
+    <div class="script amp reveal">&amp;</div>
+    <div class="script nm reveal">Shafna</div>
+    <p class="verse reveal" id="verse">“So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.”<cite>Matthew 19:6</cite></p>
+  </div>
+  <a class="down" href="#family" id="down" aria-label="Scroll down">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
+
+<style>
+.family{padding:16svh 23% 12svh}
+.family .bless{font-size:17px;font-style:italic;color:#8a5a3c;margin:0 0 14px}
+.family h3{font:500 15px/1.5 Cinzel,serif;letter-spacing:.05em;color:var(--maroon);margin:0}
+.family p{margin:10px 0;font-size:18px}
+.family .script{font-size:52px;color:var(--maroon);margin:6px 0}
+.family .with{font-style:italic;color:var(--gold);font-size:20px;margin:0}
+.cross{width:28px;height:38px;margin:0 auto 12px;display:block}
+</style>
+<section class="card" id="family" style="background-image:url(assets/bg2.jpg)">
+  <div class="family">
+    <svg class="cross reveal" viewBox="0 0 28 38" aria-hidden="true"><path d="M12 0h4v10h12v4H16v24h-4V14H0v-4h12z" fill="#b8894a"/></svg>
+    <p class="bless reveal">By the grace of God and with the blessings of our elders</p>
+    <h3 class="reveal">Bonippas &amp; Christilda</h3>
+    <p class="reveal">joyfully invite you, together with your family, to the wedding of their beloved son</p>
+    <div class="script nm reveal">Kevin</div>
+    <p class="with reveal">with</p>
+    <div class="script nm reveal">Shafna</div>
+    <p class="reveal">beloved daughter of</p>
+    <h3 class="reveal">Julan Amaladasan &amp; Antanat Amilthini</h3>
+    <div class="rule reveal"></div>
+    <p class="reveal" style="font-style:italic">Your presence and prayers will make our day complete</p>
+  </div>
+</section>
+
+<style>
+.date-pg{padding:20svh 9% 10svh;width:100%}
+.date-pg>.script{font-size:52px;color:var(--gold2);margin:0}
+.date-pg .hint{margin:4px 0 22px;font-style:italic;color:#e8d3c0}
+.scratch{position:relative;width:min(100%,250px);height:104px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid #e6c88f99;box-shadow:0 12px 30px #0006}
+.under{position:absolute;inset:0;background:#f6ead8;color:var(--maroon);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.under b{font:500 21px/1.2 Cinzel,serif}
+.under span{font-size:17px;font-style:italic;color:#8a5a3c}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s ease}
+.scratch canvas.clear{opacity:0;pointer-events:none}
+.after{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease .3s,transform 1.2s ease .3s}
+.after.show{opacity:1;transform:none}
+.after p{margin:30px 0 8px;font-style:italic;color:#e8d3c0}
+.clock{display:flex;justify-content:center;align-items:flex-start}
+.clock div{padding:0 clamp(10px,4vw,18px);display:flex;flex-direction:column;align-items:center}
+.clock div+div{border-left:1px solid #e6c88f55}
+.clock b{font:500 clamp(28px,8vw,36px)/1.1 Cinzel,serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.clock span{font-size:14px;color:#d9bfa8}
+.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+</style>
+<section class="card dark" style="background-image:url(assets/bg3.jpg)">
+  <div class="date-pg">
+    <div class="script reveal">Save the date</div>
+    <p class="hint reveal" id="hint">Scratch the card to reveal our day</p>
+    <div class="scratch reveal" id="scratch">
+      <div class="under"><b>15 · 01 · 2027</b><span>Friday, 11:00 in the morning</span></div>
+      <canvas id="foil" aria-label="Scratch to reveal the wedding date" role="img"></canvas>
+    </div>
+    <div class="after" id="after">
+      <p id="cdNote">Counting down to “I do”</p>
+      <div class="clock" aria-live="off">
+        <div><b id="cd-d">00</b><span>days</span></div>
+        <div><b id="cd-h">00</b><span>hours</span></div>
+        <div><b id="cd-m">00</b><span>minutes</span></div>
+        <div><b id="cd-s">00</b><span>seconds</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.venues{padding:9svh 14% 8svh;width:100%;color:var(--ink)}
+.venues>.script{font-size:54px;color:var(--maroon);margin:0 0 8px}
+.ven{margin:0 0 20px}
+.ven a.pic{display:block;margin:0 auto}
+.ven img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px #5c0d1433)}
+.ven .church{width:min(72%,260px);margin:0 auto}
+.ven a.pic.hotel{width:118%;margin:0 -9%}
+.ven h4{font:500 17px Cinzel,serif;letter-spacing:.06em;color:var(--maroon);margin:14px 0 2px}
+.ven .when{font-size:24px;font-weight:600;color:var(--maroon);margin:0;white-space:nowrap}
+.ven .day{font:500 12px Cinzel,serif;letter-spacing:.06em;color:#8a5a3c;margin:2px 0}
+.ven .where{margin:6px 0 14px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:30px;background:var(--maroon);color:var(--gold2);text-decoration:none;font:500 12px Cinzel,serif;letter-spacing:.06em;border:0;cursor:pointer}
+.btn svg{width:16px;height:16px}
+.flourish{display:block;width:150px;margin:26px auto}
+</style>
+<section class="card long" style="background-image:url(assets/bg2.jpg)">
+  <div class="venues">
+    <div class="script reveal">Wedding events</div>
+    <div class="ven reveal">
+      <a class="pic church" href="https://www.google.com/maps/search/?api=1&amp;query=Our+Lady+of+Good+Voyage+Latin+Catholic+Church+Vizhinjam" target="_blank" rel="noopener" aria-label="Open the church in Google Maps"><img src="assets/church.webp" alt="Our Lady of Good Voyage Church, Vizhinjam" width="675" height="900"></a>
+      <h4>Holy Matrimony</h4>
+      <p class="when">11:00 am</p>
+      <p class="day">Friday, 15 January 2027</p>
+      <p class="where">Our Lady of Good Voyage Latin Catholic Church, Vizhinjam</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Our+Lady+of+Good+Voyage+Latin+Catholic+Church+Vizhinjam" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open in Google Maps</a>
+    </div>
+    <svg class="flourish reveal" viewBox="0 0 150 16" aria-hidden="true"><path d="M0 8h60M90 8h60" stroke="#b8894a" stroke-width="1"/><path d="M75 1l6 7-6 7-6-7z" fill="#b8894a"/></svg>
+    <div class="ven reveal">
+      <a class="pic hotel" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Port+Palace+Mukkola+Kovalam" target="_blank" rel="noopener" aria-label="Open the hotel in Google Maps"><img src="assets/hotel.webp" alt="Hotel Port Palace, Mukkola" width="1200" height="600"></a>
+      <h4>Reception</h4>
+      <p class="when">After the Holy Mass</p>
+      <p class="day">Friday, 15 January 2027</p>
+      <p class="where">Hotel Port Palace, Mukkola</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Port+Palace+Mukkola+Kovalam" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.bl{padding:9svh 9% 4svh;width:100%}
+.bl>.script{font-size:52px;color:var(--gold2);margin:0}
+.bl .hint{margin:4px 0 20px;font-style:italic;color:#e8d3c0}
+.form{display:grid;gap:10px;text-align:start}
+.form input,.form textarea{width:100%;font:17px "Cormorant Garamond",serif;color:var(--cream);background:#2a0408cc;border:1px solid #b8894a77;border-radius:22px;padding:12px 18px;min-height:46px}
+.form textarea{border-radius:22px;min-height:96px;resize:vertical}
+.form ::placeholder{color:#c9a998}
+.form .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.form small{color:#c9a998;font-size:14px}
+.form .btn{background:linear-gradient(#e6c88f,#b8894a);color:#3b070c}
+.status{min-height:22px;margin:8px 0 0;font-size:15px;color:var(--gold2)}
+.wall-h{font:500 13px Cinzel,serif;letter-spacing:.08em;color:var(--gold2);margin:22px 0 10px}
+.wall{max-height:430px;overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 2px 2px;text-align:start;scrollbar-width:thin;scrollbar-color:#b8894a55 transparent}
+.wish{background:#f6ead8;color:var(--ink);border-radius:22px;padding:14px 16px 10px;margin:0 0 12px;box-shadow:0 6px 18px #0005}
+.wish p{margin:0;font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+.wish .meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.wish .who{font:500 12px Cinzel,serif;letter-spacing:.04em;color:var(--maroon)}
+.like{display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:#8a5a3c;font:600 15px "Cormorant Garamond",serif;min-height:40px;min-width:44px;cursor:pointer;padding:0 4px}
+.like svg{width:20px;height:20px;transition:transform .3s}
+.like.on{color:#b3122a}.like.on svg{transform:scale(1.15)}
+.acts{display:flex;align-items:center;gap:2px}
+.del{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:#8a5a3c;font:15px "Cormorant Garamond",serif;min-height:40px;min-width:40px;padding:0 6px;cursor:pointer;border-radius:20px}
+.del svg{width:18px;height:18px}
+.del.sure{background:#5c0d14;color:var(--gold2);padding:0 12px}
+.empty{color:#d9bfa8;font-style:italic;text-align:center;padding:16px}
+.end{margin:34px 0 0;color:#e8d3c0;position:relative}
+.end .script{font-size:42px;color:var(--gold2);margin:2px 0 20px}
+.stks{display:flex;justify-content:center;gap:14px;margin:0 0 8px}
+.stk{display:inline-block;font-size:28px;line-height:1;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 6px 8px #0006);animation:bob 3.2s ease-in-out infinite}
+.stk.a{rotate:-10deg}.stk.b{rotate:8deg;animation-delay:-1.6s}
+@keyframes bob{50%{translate:0 -5px}}
+.replay{background:none;border:1px solid #b8894a88;color:#e8d3c0;border-radius:30px;min-height:44px;padding:8px 20px;font:16px "Cormorant Garamond",serif;cursor:pointer}
+.credit{margin:34px 0 calc(10px + env(safe-area-inset-bottom));font:500 11px Cinzel,serif;letter-spacing:.12em;color:#c9a998}
+.credit b{color:var(--gold2);font-weight:500}
+</style>
+<section class="card dark long" style="background-image:url(assets/bg3.jpg)">
+  <div class="bl">
+    <div class="script reveal">Send your blessings</div>
+    <p class="hint reveal">Leave a wish for Kevin &amp; Shafna</p>
+    <form class="form reveal" id="form" autocomplete="on">
+      <input id="fName" name="name" maxlength="40" placeholder="Your name" required>
+      <textarea id="fMsg" name="message" maxlength="300" placeholder="Your blessing or wish" required></textarea>
+      <div class="row"><small id="cnt">0 / 300</small><button class="btn" id="send" type="submit">Send blessing</button></div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+    <p class="wall-h reveal">Blessings from loved ones</p>
+    <div class="wall reveal" id="wall"><p class="empty">Loading blessings…</p></div>
+
+    <div class="end reveal">
+      <div class="stks" aria-hidden="true"><span class="stk a">👽</span><span class="stk b">🐼</span></div>
+      <p style="margin:0;font-style:italic">With love and prayers,</p>
+      <div class="script nm">Kevin &amp; Shafna</div>
+      <button class="replay" id="replay">↺ Watch the opening again</button>
+    </div>
+    <p class="credit">Crafted by <b>Team Leora</b></p>
+  </div>
+</section>
+</main>
+<canvas class="fx" id="fx"></canvas>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  /* ---------- opening sequence ---------- */
+  const intro = $('intro'), s1 = $('s1'), s2 = $('s2'), v1 = $('v1'), v2 = $('v2'), tap = $('tap'), inv = $('invited');
+  let done = false, t2 = null;
+  document.body.style.overflow = 'hidden';
+  const toMain = () => {
+    if (done) return; done = true; clearTimeout(t2);
+    intro.classList.add('gone'); document.body.style.overflow = '';
+    setTimeout(() => { v2.pause(); if (done) intro.style.display = 'none'; }, 1500);
+  };
+  const toSecond = () => {
+    if (!s2.classList.contains('off')) return;
+    s2.classList.remove('off'); v2.currentTime = 0; v2.play().catch(() => {});
+    setTimeout(() => s1.classList.add('off'), 50);
+    t2 = setTimeout(toMain, 14000);
+  };
+  /* ---------- background music ---------- */
+  const bgm = $('bgm'), snd = $('snd');
+  let muted = false, fadeT = null;
+  const iconOn = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+  const iconOff = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>';
+  const paintSnd = () => { snd.innerHTML = muted ? iconOff : iconOn; snd.setAttribute('aria-label', muted ? 'Play music' : 'Mute music'); snd.setAttribute('aria-pressed', String(muted)); };
+  const fadeIn = () => {
+    clearInterval(fadeT); bgm.volume = 0;
+    fadeT = setInterval(() => { bgm.volume = Math.min(0.8, bgm.volume + 0.04); if (bgm.volume >= 0.8) clearInterval(fadeT); }, 120);
+  };
+  const startMusic = () => {
+    if (muted) return;
+    const p = bgm.play();
+    if (p && p.then) p.then(fadeIn).catch(() => { muted = true; paintSnd(); });
+    else fadeIn();
+  };
+  snd.addEventListener('click', () => {
+    muted = !muted; paintSnd();
+    if (muted) { clearInterval(fadeT); bgm.pause(); } else startMusic();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) bgm.pause(); else if (!muted && snd.classList.contains('show')) bgm.play().catch(() => {});
+  });
+  paintSnd();
+
+  tap.addEventListener('click', () => {
+    tap.style.display = 'none';
+    snd.classList.add('show'); startMusic();
+    v1.play().catch(toSecond);
+  });
+  v1.addEventListener('ended', toSecond);
+  /* the envelope video shows its own "You're cordially invited" from ~5.8s and fades it from ~6.5s: hold it there */
+  const HOLD = 6.3; let held = false, holdT = null, textT = null;
+  const hold = () => {
+    if (held) return; held = true; clearTimeout(holdT); clearTimeout(textT);
+    v2.pause(); inv.classList.add('in'); clearTimeout(t2); t2 = setTimeout(toMain, 3400);
+  };
+  v2.addEventListener('playing', () => {
+    if (held) return;
+    clearTimeout(holdT); clearTimeout(textT);
+    const left = Math.max(0, HOLD - v2.currentTime) * 1000;
+    holdT = setTimeout(hold, left);
+    textT = setTimeout(() => inv.classList.add('in'), Math.max(0, left - 600));
+  });
+  v2.addEventListener('timeupdate', () => { if (v2.currentTime >= HOLD) hold(); });
+  v2.addEventListener('ended', hold);
+  v1.addEventListener('timeupdate', () => { if (v1.duration && v1.currentTime > v1.duration - 0.6) toSecond(); });
+  $('skip').addEventListener('click', toMain);
+  intro.addEventListener('click', e => { if (inv.classList.contains('in') && e.target !== $('skip')) toMain(); });
+  $('replay').addEventListener('click', () => {
+    done = false; window.scrollTo(0, 0);
+    intro.style.display = ''; intro.classList.remove('gone');
+    s1.classList.remove('off'); s2.classList.add('off'); inv.classList.remove('in'); held = false;
+    v1.currentTime = 0; tap.style.display = ''; document.body.style.overflow = 'hidden';
+  });
+
+  /* ---------- cover: gentle waves and lights ---------- */
+  {
+    const cv = $('sea'), cx = cv.getContext('2d'), img = new Image();
+    const IW = 941, IH = 1671, SEA0 = 1222, SEA1 = 1296;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rects = [[669,1108,693,1228],[712,1102,737,1228],[578,1162,605,1234],[633,1178,667,1234],[801,1152,833,1234],[899,1140,932,1234],[758,1188,794,1234]];
+    const wins = [];
+    rects.forEach(([a, b, c, d]) => { for (let i = 0; i < 9; i++) wins.push({ x: a + 3 + Math.random() * (c - a - 6), y: b + 4 + Math.random() * (d - b - 8), ph: Math.random() * 6.28, sp: .6 + Math.random() * 1.4 }); });
+    const sparks = [];
+    for (let i = 0; i < 36; i++) { const pink = i % 3 === 0; sparks.push({ x: (pink ? 857 : 468) + (Math.random() - .5) * (pink ? 22 : 40), y: 1228 + Math.random() * 62, ph: Math.random() * 6.28, sp: 1 + Math.random() * 2, pink }); }
+    let k = 1, ox = 0, oy = 0, W = 0, H = 0, run = false, vis = false;
+    const size = () => {
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      k = Math.max(W / IW, H / IH); ox = (W - IW * k) / 2; oy = (H - IH * k) / 2;
+    };
+    const glow = (x, y, r, col, a) => {
+      const X = ox + x * k, Y = oy + y * k, R = r * k, g = cx.createRadialGradient(X, Y, 0, X, Y, R);
+      g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+      cx.fillStyle = g; cx.fillRect(X - R, Y - R, R * 2, R * 2);
+    };
+    const frame = now => {
+      const t = now / 1000;
+      cx.globalCompositeOperation = 'source-over';
+      cx.drawImage(img, ox, oy, IW * k, IH * k);
+      if (!still) for (let y = SEA0; y < SEA1; y += 2) {
+        const depth = (y - SEA0) / (SEA1 - SEA0), dx = Math.sin(y * .32 - t * 1.7) * (.4 + depth * 2.2) + Math.sin(y * .11 + t * .9) * depth;
+        cx.drawImage(img, 0, y, IW, 2, ox + dx * k, oy + y * k, IW * k, 2 * k + .5);
+      }
+      cx.globalCompositeOperation = 'lighter';
+      const p = .5 + .5 * Math.sin(t * 1.4);
+      glow(857, 1041, 48 + 8 * p, '255,80,170', .28 + .22 * p);
+      glow(857, 1041, 20, '255,190,230', .25 + .2 * p);
+      glow(856, 962, 9, '255,60,60', Math.sin(t * 3) > .2 ? .9 : .15);
+      glow(158, 1069, 26 + 6 * p, '255,220,150', .35 + .3 * p);
+      const sweep = Math.sin(t * .9), bx = ox + 158 * k, by = oy + 1069 * k;
+      cx.save(); cx.globalAlpha = .18 * Math.abs(sweep); cx.fillStyle = '#ffe9b8'; cx.beginPath(); cx.moveTo(bx, by);
+      cx.lineTo(bx + sweep * 150 * k, by - 14 * k); cx.lineTo(bx + sweep * 150 * k, by + 14 * k); cx.closePath(); cx.fill(); cx.restore();
+      glow(468, 1188, 70 + 10 * p, '255,200,120', .18 + .08 * p);
+      wins.forEach(w => { const a = .25 + .75 * Math.max(0, Math.sin(t * w.sp + w.ph)); glow(w.x, w.y, 4, '255,214,140', .55 * a); });
+      sparks.forEach(s => { const a = Math.max(0, Math.sin(t * s.sp + s.ph)); glow(s.x, s.y, 5, s.pink ? '255,150,200' : '255,236,180', .7 * a); });
+      if (run && !still) requestAnimationFrame(frame);
+    };
+    const start = () => { if (!img.complete || !vis || run) return; run = true; requestAnimationFrame(frame); };
+    img.onload = () => { size(); frame(performance.now()); start(); };
+    img.src = 'assets/bg1.jpg';
+    const seaObs = new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) start(); else run = false; });
+    seaObs.observe(cv);
+    const seaRO = new ResizeObserver(() => { if (img.complete) { size(); frame(performance.now()); } });
+    seaRO.observe(cv);
+  }
+
+  $('down').addEventListener('click', e => { e.preventDefault(); $('family').scrollIntoView({ behavior: 'smooth' }); });
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 0.12 + 's'; io.observe(el); });
+
+  /* ---------- confetti popper ---------- */
+  const fx = $('fx'), fctx = fx.getContext('2d');
+  const pop = (x, y) => {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cols = ['#e6c88f', '#b8894a', '#f6ead8', '#c2182f', '#ffffff', '#f2b8c6'];
+    const ps = [];
+    for (let i = 0; i < 160; i++) {
+      const side = i % 2 ? 1 : -1, a = (-90 + side * (20 + Math.random() * 45)) * Math.PI / 180, v = 7 + Math.random() * 9;
+      ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+        w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, c: cols[i % cols.length], life: 0 });
+    }
+    let f = 0;
+    const step = () => {
+      fctx.clearRect(0, 0, innerWidth, innerHeight);
+      ps.forEach(p => {
+        p.vy += 0.22; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.r); fctx.globalAlpha = Math.max(0, 1 - f / 170);
+        fctx.fillStyle = p.c; fctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); fctx.restore();
+      });
+      if (++f < 170) requestAnimationFrame(step); else fctx.clearRect(0, 0, innerWidth, innerHeight);
+    };
+    step();
+  };
+
+  /* ---------- scratch card ---------- */
+  const foil = $('foil'), sc = $('scratch'), fc = foil.getContext('2d');
+  let scratched = false, drawing = false, moves = 0;
+  const paintFoil = () => {
+    const W = foil.clientWidth, H = foil.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    foil.width = W * dpr; foil.height = H * dpr; fc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fc.globalCompositeOperation = 'source-over';
+    const g = fc.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#a77c3e'); g.addColorStop(.45, '#ecd29b'); g.addColorStop(.55, '#f7e6bf'); g.addColorStop(1, '#a77c3e');
+    fc.fillStyle = g; fc.fillRect(0, 0, W, H);
+    for (let i = 0; i < 180; i++) { fc.fillStyle = `rgba(255,255,255,${Math.random() * .3})`; fc.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); }
+    fc.fillStyle = '#5c0d14'; fc.textAlign = 'center';
+    fc.font = '500 14px Cinzel, serif'; fc.fillText('SCRATCH HERE', W / 2, H / 2 + 5);
+    fc.globalCompositeOperation = 'destination-out';
+  };
+  const pos = e => { const r = foil.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  let last = null;
+  const scratchAt = e => {
+    const [x, y] = pos(e);
+    fc.lineWidth = 34; fc.lineCap = 'round'; fc.beginPath(); fc.moveTo(...(last || [x, y])); fc.lineTo(x, y); fc.stroke();
+    fc.beginPath(); fc.arc(x, y, 17, 0, 6.29); fc.fill(); last = [x, y];
+    if (++moves % 8 === 0) check();
+  };
+  const check = () => {
+    const d = fc.getImageData(0, 0, foil.width, foil.height).data; let clear = 0, n = 0;
+    for (let i = 3; i < d.length; i += 64) { n++; if (d[i] < 40) clear++; }
+    if (clear / n > 0.5) reveal();
+  };
+  const reveal = () => {
+    if (scratched) return; scratched = true;
+    foil.classList.add('clear'); $('hint').textContent = 'See you there!';
+    const r = sc.getBoundingClientRect(); pop(r.left + r.width / 2, r.top + r.height / 2);
+    $('after').classList.add('show');
+  };
+  foil.addEventListener('pointerdown', e => { if (scratched) return; drawing = true; last = null; foil.setPointerCapture(e.pointerId); scratchAt(e); });
+  foil.addEventListener('pointermove', e => { if (drawing && !scratched) scratchAt(e); });
+  const stop = () => { if (drawing) { drawing = false; check(); } };
+  foil.addEventListener('pointerup', stop); foil.addEventListener('pointercancel', stop);
+  foil.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') reveal(); });
+  foil.tabIndex = 0;
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(paintFoil);
+
+  /* ---------- countdown ---------- */
+  const target = new Date('2027-01-15T11:00:00+05:30').getTime();
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const d = Math.max(0, target - Date.now());
+    if (d === 0) $('cdNote').textContent = 'Today we celebrate our wedding!';
+    const s = Math.floor(d / 1000);
+    $('cd-d').textContent = pad(Math.floor(s / 86400)); $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('cd-m').textContent = pad(Math.floor(s % 3600 / 60)); $('cd-s').textContent = pad(s % 60);
+  };
+  tick(); const clockTimer = setInterval(tick, 1000);
+
+  /* ---------- blessings wall (Firebase Realtime Database) ---------- */
+  const firebaseConfig = {
+    apiKey: "AIzaSyAmvdZPKly4ODdkAohUEx6-Xdqz-Cyl-Cw",
+    authDomain: "kevin-767a1.firebaseapp.com",
+    databaseURL: "https://kevin-767a1-default-rtdb.firebaseio.com",
+    projectId: "kevin-767a1",
+    storageBucket: "kevin-767a1.firebasestorage.app",
+    messagingSenderId: "370910520524",
+    appId: "1:370910520524:web:99e3d20812ac2c5fee0e69"
+  };
+  const wall = $('wall'), status = $('status'), form = $('form'), fName = $('fName'), fMsg = $('fMsg');
+  let db = null, online = false, uid = null, items = [];
+  let liked = {};
+  try { liked = JSON.parse(localStorage.getItem('ks-liked') || '{}'); } catch (e) {}
+  const saveLiked = () => { try { localStorage.setItem('ks-liked', JSON.stringify(liked)); } catch (e) {} };
+  try { fName.value = localStorage.getItem('ks-name') || ''; } catch (e) {}
+
+  const heart = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+  const bin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+  const render = () => {
+    wall.textContent = '';
+    if (!items.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Be the first to send a blessing.'; wall.append(p); return; }
+    items.forEach(w => {
+      const el = document.createElement('div'); el.className = 'wish';
+      const m = document.createElement('p'); m.textContent = w.msg;
+      const meta = document.createElement('div'); meta.className = 'meta';
+      const who = document.createElement('span'); who.className = 'who'; who.textContent = '— ' + w.name;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'like' + (liked[w.id] ? ' on' : '');
+      b.setAttribute('aria-label', 'Like this blessing'); b.innerHTML = heart;
+      const c = document.createElement('span'); c.textContent = String(Number(w.likes) || 0); b.append(c);
+      b.addEventListener('click', () => like(w.id, b));
+      const acts = document.createElement('div'); acts.className = 'acts';
+      if (uid && w.uid === uid) {
+        const d = document.createElement('button'); d.type = 'button'; d.className = 'del';
+        d.setAttribute('aria-label', 'Delete your blessing'); d.innerHTML = bin;
+        let armed = null;
+        d.addEventListener('click', () => {
+          if (!armed) { d.classList.add('sure'); d.textContent = 'Delete?'; armed = setTimeout(() => { armed = null; d.classList.remove('sure'); d.innerHTML = bin; }, 3000); return; }
+          clearTimeout(armed); d.disabled = true;
+          db.ref('wishes/' + w.id).remove().then(() => { status.textContent = 'Your blessing was removed.'; })
+            .catch(() => { d.disabled = false; status.textContent = 'Could not delete. Please try again.'; });
+        });
+        acts.append(d);
+      }
+      acts.append(b);
+      meta.append(who, acts); el.append(m, meta); wall.append(el);
+    });
+  };
+  const like = (id, b) => {
+    if (!db || liked[id]) return;
+    liked[id] = 1; saveLiked(); b.classList.add('on');
+    db.ref('wishes/' + id + '/likes').transaction(n => (Number(n) || 0) + 1).catch(() => { delete liked[id]; saveLiked(); b.classList.remove('on'); });
+  };
+  const offline = () => {
+    if (online) return;
+    wall.textContent = ''; const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'Blessings could not load right now. Please check your connection and try again.'; wall.append(p);
+  };
+  /* inside a preview frame (such as Claude's) outside services are blocked: show a calm note instead of an error */
+  let framed = true;
+  try { framed = window.self !== window.top; } catch (e) {}
+  const load = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const V = 'https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+  if (framed) {
+    online = true; wall.textContent = '';
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'Blessings from guests appear here on the live invitation.'; wall.append(p);
+  } else load(V + 'firebase-app-compat.js').then(() => Promise.all([load(V + 'firebase-database-compat.js'), load(V + 'firebase-auth-compat.js')])).then(() => {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    firebase.auth().onAuthStateChanged(u => { uid = u ? u.uid : null; if (online) render(); });
+    firebase.auth().signInAnonymously().catch(() => {});
+    db.ref('wishes').orderByChild('ts').limitToLast(200).on('value', snap => {
+      online = true; items = [];
+      snap.forEach(ch => { const v = ch.val() || {}; items.push({ id: ch.key, uid: v.uid || '', name: String(v.name || 'A guest').slice(0, 40), msg: String(v.msg || '').slice(0, 300), likes: v.likes, ts: v.ts || 0 }); });
+      items.reverse(); render();
+    }, offline);
+  }).catch(offline);
+  if (!framed) setTimeout(offline, 9000);
+
+  fMsg.addEventListener('input', () => { $('cnt').textContent = fMsg.value.length + ' / 300'; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = fName.value.trim(), msg = fMsg.value.trim();
+    if (!name || !msg) { status.textContent = 'Please add your name and a short wish.'; return; }
+    if (framed) { status.textContent = 'Blessings can be sent from the live invitation link.'; return; }
+    if (!db || !uid) { status.textContent = 'Connecting… please try again in a moment.'; return; }
+    $('send').disabled = true; status.textContent = 'Sending…';
+    db.ref('wishes').push({ name, msg, uid, ts: firebase.database.ServerValue.TIMESTAMP, likes: 0 }).then(() => {
+      try { localStorage.setItem('ks-name', name); } catch (e) {}
+      fMsg.value = ''; $('cnt').textContent = '0 / 300'; status.textContent = 'Thank you for your blessing!';
+      const r = $('send').getBoundingClientRect(); pop(r.left + r.width / 2, r.top);
+      wall.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(() => { status.textContent = 'Could not send. Please try again.'; }).finally(() => { $('send').disabled = false; });
+  });
+}
+</script>
+</body>
+</html>
