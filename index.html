@@ -41,8 +41,8 @@ body{background:radial-gradient(circle at 50% 30%,#4a0b12,#1e0306 70%) fixed;col
 .nm{font-family:"Pinyon Script","Great Vibes",cursive;font-weight:400;line-height:1.15;letter-spacing:.01em}
 .cap{font-family:Cinzel,serif;letter-spacing:.06em;font-size:13px}
 .rule{width:120px;height:1px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;transition:opacity 1.1s ease}
+.reveal.in{opacity:1}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -151,8 +151,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .under span{font-size:17px;font-style:italic;color:#8a5a3c}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .8s ease}
 .scratch canvas.clear{opacity:0;pointer-events:none}
-.after{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease .3s,transform 1.2s ease .3s}
-.after.show{opacity:1;transform:none}
+.after{opacity:0;transition:opacity 1.2s ease .3s}
+.after.show{opacity:1}
 .after p{margin:30px 0 8px;font-style:italic;color:#e8d3c0}
 .clock{display:flex;justify-content:center;align-items:flex-start}
 .clock div{padding:0 clamp(10px,4vw,18px);display:flex;flex-direction:column;align-items:center}
