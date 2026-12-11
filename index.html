@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kevin &amp; Shafna</title>
-<meta name="claude:search" content="A mobile wedding invitation that opens like a ribboned gift box and an embossed envelope, then scrolls through illustrated cards: the couple's names with a Bible verse, a family invitation, a small gold scratch card that reveals the date with a confetti pop and a countdown row, venue illustrations that open Google Maps, and a blessings wall where guests leave, like and delete their own wishes. Soft background music starts when the box is opened, with a mute button. Maroon, cream and gold, like a digital wedding card or e-invite.">
+<meta name="claude:search" content="A mobile wedding invitation that opens with an embossed envelope and a butterfly, then scrolls through illustrated cards: the couple's names with a Bible verse, a family invitation, a small gold scratch card that reveals the date with a confetti pop and a countdown row, venue illustrations that open Google Maps, and a blessings wall where guests leave, like and delete their own wishes. Soft background music starts when the box is opened, with a mute button. Maroon, cream and gold, like a digital wedding card or e-invite.">
 <meta name="description" content="Kevin &amp; Shafna are getting married! Holy Mass on Friday, 15 January 2027 at 11:00 AM, Our Lady of Good Voyage Church, Vizhinjam, followed by the reception at Hotel Port Palace, Mukkola. Tap to open the digital invitation.">
 <meta name="theme-color" content="#5c0d14">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
    COLOUR and TYPE: maroon #5c0d14, cream #f6ead8, gold #b8894a; Great Vibes names, Cormorant text, Cinzel labels
    LAYOUT: one phone-width column of cards alternating cream and maroon, centred on a deep maroon field */
 @font-face{font-family:"Great Vibes";src:url(assets/fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Pinyon Script";src:url(pinyon-script.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alex Brush";src:url(alex-brush.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Cinzel;src:url(assets/fonts/cinzel-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
@@ -38,7 +38,9 @@ html,body{margin:0}
 body{background:radial-gradient(circle at 50% 30%,#4a0b12,#1e0306 70%) fixed;color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .col{position:relative;max-width:480px;margin:0 auto;box-shadow:0 0 60px #0008;overflow:hidden}
 .script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
-.nm{font-family:"Pinyon Script","Great Vibes",cursive;font-weight:400;line-height:1.15;letter-spacing:.01em}
+.nm{font-family:"Alex Brush","Great Vibes",cursive;font-weight:400;line-height:1.12;letter-spacing:.005em;-webkit-text-stroke:.6px currentColor;paint-order:stroke fill}
+.andl{display:flex;align-items:center;justify-content:center;gap:16px;margin:2px 0;font:400 clamp(26px,4svh,34px)/1 "Cormorant Garamond",Georgia,serif;color:var(--maroon)}
+.andl::before,.andl::after{content:"";width:62px;height:1.5px;background:linear-gradient(90deg,transparent,#a0524f 30%,#a0524f 70%,transparent);opacity:.75}
 .cap{font-family:Cinzel,serif;letter-spacing:.06em;font-size:13px}
 .rule{width:120px;height:1px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .reveal{opacity:0;transition:opacity 1.1s ease}
@@ -55,13 +57,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .stage{position:absolute;inset:0;margin:0 auto;max-width:480px;overflow:hidden;transition:opacity 1.3s ease}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stage.off{opacity:0;pointer-events:none}
-.tap{position:absolute;left:50%;top:62%;transform:translateX(-50%);border:1px solid var(--gold2);background:#3b070ccc;color:var(--gold2);padding:12px 26px;border-radius:40px;font:500 14px Cinzel,serif;letter-spacing:.08em;cursor:pointer;min-height:44px;animation:pulse 2.4s ease-in-out infinite}
+.tap{position:absolute;left:50%;top:80%;transform:translateX(-50%);border:1px solid var(--gold2);background:#3b070ccc;color:var(--gold2);padding:12px 26px;border-radius:40px;font:500 14px Cinzel,serif;letter-spacing:.08em;cursor:pointer;min-height:44px;animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 10px #e6c88f22}}
 .invited{position:absolute;left:0;right:0;top:71%;padding:0 12%;text-align:center;color:var(--maroon)}
 .invited>*{opacity:0;transform:translateY(12px);transition:opacity 1.4s ease,transform 1.4s ease}
 .invited.in>*{opacity:1;transform:none}
 .invited.in>:nth-child(2){transition-delay:.7s}
-.invited .nm{font-size:46px;margin:4px 0 0;color:var(--maroon)}
 .invited p{margin:0;font-size:19px;font-style:italic;color:#6b3a2c}
 .snd{position:fixed;z-index:25;right:max(14px,calc(50% - 226px));top:calc(14px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:1px solid #e6c88f99;background:#3b070cd9;color:var(--gold2);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px #0006;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .snd.show{display:flex}
@@ -75,14 +76,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <audio id="bgm" src="music1.mp3" loop preload="auto"></audio>
 <button class="snd" id="snd" type="button" aria-label="Mute music" aria-pressed="false"></button>
 <div class="intro" id="intro">
-  <div class="stage" id="s1">
-    <video id="v1" src="assets/open.mp4" poster="assets/open-poster.jpg" muted playsinline preload="auto"></video>
-    <button class="tap" id="tap">Tap to open</button>
-  </div>
-  <div class="stage off" id="s2">
+  <div class="stage" id="s2">
     <video id="v2" src="invite.mp4" poster="invite-poster.jpg" muted playsinline preload="auto"></video>
     <div class="invited" id="invited" aria-hidden="true"></div>
-    <button class="skip" id="skip">Continue ›</button>
+    <button class="tap" id="tap">Tap to open</button>
+    <button class="skip" id="skip" hidden>Continue ›</button>
   </div>
 </div>
 
@@ -98,20 +96,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .down svg{width:22px;height:22px;animation:nudge 1.8s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(6px);opacity:.6}}
 .names .eyebrow{font:500 15px Cinzel,serif;letter-spacing:.14em;color:var(--maroon);margin:0}
-.names .script{font-size:clamp(52px,8.4svh,76px);color:var(--maroon);text-shadow:0 1px 0 #fff8}
-.names .amp{font-size:clamp(32px,5svh,42px);color:var(--gold)}
+.names .nm{font-size:clamp(44px,7svh,62px);color:var(--maroon);text-shadow:0 1px 0 #fff8}
+.cv,.vs{opacity:0;transition:opacity 1.4s ease}
+.vs{transition-duration:1.6s}
+.cv.in,.vs.in{opacity:1}
 .verse{margin:16px auto 0;max-width:290px;font-style:italic;font-size:17px;line-height:1.4;color:#6b3a2c}
 .verse cite{display:block;margin-top:6px;font:500 12px Cinzel,serif;letter-spacing:.08em;font-style:normal;color:var(--gold)}
 </style>
 <section class="card" id="cover" style="background-image:url(assets/bg1.jpg)">
   <canvas class="bgc" id="sea" aria-hidden="true"></canvas>
   <div class="names">
-    <p class="eyebrow reveal">We're getting married</p>
-    <div class="rule reveal"></div>
-    <div class="script nm reveal">Kevin</div>
-    <div class="script amp reveal">&amp;</div>
-    <div class="script nm reveal">Shafna</div>
-    <p class="verse reveal" id="verse">“So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.”<cite>Matthew 19:6</cite></p>
+    <p class="eyebrow cv">We're getting married</p>
+    <div class="rule cv"></div>
+    <div class="nm cv">Kevin</div>
+    <div class="andl cv">&amp;</div>
+    <div class="nm cv">Shafna</div>
+    <p class="verse vs" id="verse">“So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.”<cite>Matthew 19:6</cite></p>
   </div>
   <a class="down" href="#family" id="down" aria-label="Scroll down">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
@@ -121,7 +121,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .family .bless{font-size:17px;font-style:italic;color:#8a5a3c;margin:0 0 14px}
 .family h3{font:500 15px/1.5 Cinzel,serif;letter-spacing:.05em;color:var(--maroon);margin:0}
 .family p{margin:10px 0;font-size:18px}
-.family .script{font-size:52px;color:var(--maroon);margin:6px 0}
+.family .script{font-size:44px;color:var(--maroon);margin:6px 0}
 .family .with{font-style:italic;color:var(--gold);font-size:20px;margin:0}
 .cross{width:28px;height:38px;margin:0 auto 12px;display:block}
 </style>
@@ -132,7 +132,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     <h3 class="reveal">Bonippas &amp; Christilda</h3>
     <p class="reveal">joyfully invite you, together with your family, to the wedding of their beloved son</p>
     <div class="script nm reveal">Kevin</div>
-    <p class="with reveal">with</p>
+    <div class="andl reveal">&amp;</div>
     <div class="script nm reveal">Shafna</div>
     <p class="reveal">beloved daughter of</p>
     <h3 class="reveal">Julan Amaladasan &amp; Antanat Amilthini</h3>
@@ -247,7 +247,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .del.sure{background:#5c0d14;color:var(--gold2);padding:0 12px}
 .empty{color:#d9bfa8;font-style:italic;text-align:center;padding:16px}
 .end{margin:34px 0 0;color:#e8d3c0;position:relative}
-.end .script{font-size:42px;color:var(--gold2);margin:2px 0 20px}
+.end .script{font-size:36px;color:var(--gold2);margin:2px 0 20px}
 .stks{display:flex;justify-content:center;gap:14px;margin:0 0 8px}
 .stk{display:inline-block;font-size:28px;line-height:1;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 6px 8px #0006);animation:bob 3.2s ease-in-out infinite}
 .stk.a{rotate:-10deg}.stk.b{rotate:8deg;animation-delay:-1.6s}
@@ -286,19 +286,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   const $ = id => document.getElementById(id);
 
   /* ---------- opening sequence ---------- */
-  const intro = $('intro'), s1 = $('s1'), s2 = $('s2'), v1 = $('v1'), v2 = $('v2'), tap = $('tap'), inv = $('invited');
+  const intro = $('intro'), s2 = $('s2'), v2 = $('v2'), tap = $('tap'), inv = $('invited');
+  const coverBits = [...document.querySelectorAll('#cover .cv')], verse = $('verse');
+  let coverT = [];
+  const showCover = () => {
+    coverT.forEach(clearTimeout);
+    coverT = [setTimeout(() => coverBits.forEach(el => el.classList.add('in')), 350),
+              setTimeout(() => verse.classList.add('in'), 1500)];
+  };
   let done = false, t2 = null;
   document.body.style.overflow = 'hidden';
   const toMain = () => {
     if (done) return; done = true; clearTimeout(t2);
-    intro.classList.add('gone'); document.body.style.overflow = '';
+    intro.classList.add('gone'); document.body.style.overflow = ''; showCover();
     setTimeout(() => { v2.pause(); if (done) intro.style.display = 'none'; }, 1500);
-  };
-  const toSecond = () => {
-    if (!s2.classList.contains('off')) return;
-    s2.classList.remove('off'); v2.currentTime = 0; v2.play().catch(() => {});
-    setTimeout(() => s1.classList.add('off'), 50);
-    t2 = setTimeout(toMain, 14000);
   };
   /* ---------- background music ---------- */
   const bgm = $('bgm'), snd = $('snd');
@@ -326,11 +327,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   paintSnd();
 
   tap.addEventListener('click', () => {
-    tap.style.display = 'none';
+    tap.style.display = 'none'; $('skip').hidden = false;
     snd.classList.add('show'); startMusic();
-    v1.play().catch(toSecond);
+    v2.currentTime = 0;
+    v2.play().catch(hold);
+    clearTimeout(t2); t2 = setTimeout(toMain, 14000);
   });
-  v1.addEventListener('ended', toSecond);
   /* the envelope video shows its own "You're cordially invited" from ~5.8s and fades it from ~6.5s: hold it there */
   const HOLD = 6.3; let held = false, holdT = null, textT = null;
   const hold = () => {
@@ -346,14 +348,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   });
   v2.addEventListener('timeupdate', () => { if (v2.currentTime >= HOLD) hold(); });
   v2.addEventListener('ended', hold);
-  v1.addEventListener('timeupdate', () => { if (v1.duration && v1.currentTime > v1.duration - 0.6) toSecond(); });
   $('skip').addEventListener('click', toMain);
   intro.addEventListener('click', e => { if (inv.classList.contains('in') && e.target !== $('skip')) toMain(); });
   $('replay').addEventListener('click', () => {
     done = false; window.scrollTo(0, 0);
     intro.style.display = ''; intro.classList.remove('gone');
-    s1.classList.remove('off'); s2.classList.add('off'); inv.classList.remove('in'); held = false;
-    v1.currentTime = 0; tap.style.display = ''; document.body.style.overflow = 'hidden';
+    inv.classList.remove('in'); held = false; v2.pause(); v2.currentTime = 0; $('skip').hidden = true;
+    coverT.forEach(clearTimeout); coverBits.concat(verse).forEach(el => el.classList.remove('in'));
+    tap.style.display = ''; document.body.style.overflow = 'hidden';
   });
 
   /* ---------- cover: gentle waves and lights ---------- */
